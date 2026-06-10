@@ -1,0 +1,66 @@
+# reefstake-uw/requirements.txt
+# last updated: sometime in may, idk, check git blame
+# Nico keep adding stuff here without telling me - PLEASE just PR it
+# see also: requirements-dev.txt (which is a disaster, not my fault)
+
+# --- core ---
+fastapi==0.111.0
+uvicorn[standard]==0.29.0
+pydantic==2.7.1
+pydantic-settings==2.2.1
+httpx==0.27.0
+python-dotenv==1.0.1
+
+# database stuff
+sqlalchemy==2.0.30
+alembic==1.13.1
+asyncpg==0.29.0
+psycopg2-binary==2.9.9
+
+# --- "ML pipeline" (lol) ---
+# TODO: half of these aren't actually used yet, blocked on REEF-441
+# leaving torch here because removing it breaks the import order somehow???
+# why does this work
+torch==2.3.0
+tensorflow==2.16.1
+pandas==2.2.2
+numpy==1.26.4
+scikit-learn==1.4.2
+
+# sea surface temp modelling - Dmitri said we need these, ask him
+xarray==2024.3.0
+netCDF4==1.6.5
+cartopy==0.23.0
+# cartopy is a nightmare to install on M1, pas mon problème
+
+# --- pricing engine ---
+scipy==1.13.0
+statsmodels==0.14.2
+pymc==5.13.0
+# pymc pulls in a ton of stuff, oops. CR-2291 to strip this down eventually
+
+# --- external data integrations ---
+boto3==1.34.107
+stripe==9.9.0
+twilio==9.1.0
+# TODO: move these keys to vault, Fatima said this is fine for now
+# sendgrid for policy confirmation emails
+sendgrid==6.11.0
+
+# --- utils ---
+celery==5.4.0
+redis==5.0.4
+tenacity==8.3.0
+structlog==24.1.0
+sentry-sdk[fastapi]==2.3.1
+arrow==1.3.0
+orjson==3.10.3
+
+# pinned because 4.x broke something in our cert chain validation
+# do NOT upgrade until we figure out what - still happening as of 2026-05-29
+cryptography==42.0.7
+
+# --- misc that somehow ended up here ---
+Pillow==10.3.0
+openpyxl==3.1.2
+# openpyxl is for Renata's export thing, don't ask

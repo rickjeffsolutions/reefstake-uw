@@ -1,0 +1,122 @@
+# reefstake-uw .gitignore
+# started this file at like 11pm and now it's 2am, ugh
+# si ves algo que falta avísame — Priya
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+parts/
+var/
+sdist/
+wheels/
+.installed.cfg
+lib/
+lib64/
+pip-selfcheck.json
+
+# Virtual envs
+.venv/
+venv/
+env/
+ENV/
+.env
+.env.local
+.env.*.local
+# TODO: Rashid keeps committing his .env.dev, added this — 2025-11-02
+.env.dev
+.env.staging
+
+# Secrets & configs with keys (DO NOT COMMIT these, I'm serious this time)
+secrets.yml
+secrets.yaml
+config/local_settings.py
+*.pem
+*.key
+*.p12
+credentials.json
+# 不要问我为什么 service_account stuff ends up here every time
+service_account*.json
+gcloud_token*
+
+# NOAA cache dumps — these get HUGE, do not ever commit
+# the bleaching_index cache from 2023 was 4.2GB, never again
+# see ticket #441 for the full story
+data/noaa_cache/
+data/raw_cache/
+*.noaa_dump
+*.cache_dump
+cache/
+.cache/
+*.pkl
+*.parquet
+# bleaching model artifacts — too big for git, use DVC
+models/checkpoints/
+models/weights/
+*.h5
+*.pt
+*.onnx
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoint
+# Kenji's notebooks keep sneaking in, sorry man but no
+notebooks/scratch_*
+notebooks/kj_*
+
+# OS stuff
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+desktop.ini
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.project
+.classpath
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Coverage / test artifacts
+.coverage
+htmlcov/
+.pytest_cache/
+.tox/
+nosetests.xml
+coverage.xml
+
+# Terraform (for the AWS bits)
+.terraform/
+*.tfstate
+*.tfstate.backup
+*.tfvars
+# tfvars has the NOAA API key in it, so yeah, definitely ignore this
+
+# Docker local overrides
+docker-compose.override.yml
+
+# misc junk I keep generating locally
+scratch/
+tmp/
+*.tmp
+*.bak
+*.orig
+# este directorio lo creé por accidente tres veces ya
+playground/
